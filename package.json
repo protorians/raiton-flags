@@ -1,0 +1,41 @@
+{
+  "name": "@raiton/flags",
+  "version": "0.0.1",
+  "description": "Feature flags and experimentation for the Raiton framework: targeting, progressive rollout, kill switch, A/B testing and experiments.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/protorians/raiton-flags.git"
+  },
+  "homepage": "https://github.com/protorians/raiton-flags#readme",
+  "bugs": {
+    "url": "https://github.com/protorians/raiton-flags/issues"
+  },
+  "type": "module",
+  "main": "./source/index.ts",
+  "types": "./source/index.ts",
+  "exports": {
+    ".": "./source/index.ts"
+  },
+  "files": [
+    "source",
+    "README.md",
+    "README.fr.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "raiton": "^6.22.0-beta.48",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "raiton": "^6.22.0-beta.48"
+  }
+}
