@@ -1,6 +1,6 @@
 {
   "name": "@raiton/flags",
-  "version": "0.0.1",
+  "version": "0.1.0-beta.1",
   "description": "Feature flags and experimentation for the Raiton framework: targeting, progressive rollout, kill switch, A/B testing and experiments.",
   "repository": {
     "type": "git",
@@ -13,18 +13,52 @@
   "type": "module",
   "main": "./source/index.ts",
   "types": "./source/index.ts",
+  "bin": {
+    "raiton-flags": "source/bin/index.ts"
+  },
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./core": "./source/index.ts",
+    "./contracts": "./source/cqrs/contracts.ts",
+    "./http/contracts": "./source/http/contracts.ts",
+    "./plugin": "./source/plugin.ts",
+    "./kernel": "./source/kernel.ts",
+    "./events": "./source/events.ts",
+    "./cli": "./source/bin/index.ts",
+    "./commands/*": "./source/commands/*.ts",
+    "./commands/definitions": "./source/commands/definitions.ts",
+    "./decorators": "./source/decorators.ts",
+    "./adapters/memory": "./source/adapters/memory.ts",
+    "./persistence": "./source/persistence/generator.ts",
+    "./persistence/model": "./source/persistence/model.ts",
+    "./mcp": "./source/mcp/server.ts",
+    "./agents": "./source/agents/tools.ts",
+    "./studio": "./source/studio/resources.ts",
+    "./graphql": "./source/graphql/resolvers.ts",
+    "./jobs": "./source/jobs.ts",
+    "./controller": "./source/controllers/flags.controller.ts",
+    "./services/*": "./source/services/*.ts"
+  },
+  "raiton": {
+    "cli": "./main.console.ts",
+    "artifacts": "./source/artifacts.ts"
   },
   "files": [
     "source",
+    "main.console.ts",
     "README.md",
     "README.fr.md",
-    "CHANGELOG.md"
+    "docs",
+    "CHANGELOG.md",
+    "llms.txt",
+    "AGENTS.md"
   ],
   "scripts": {
     "test": "bun test tests",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^14.0.2"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
@@ -36,6 +70,32 @@
   },
   "license": "MIT",
   "peerDependencies": {
+    "@raiton/agents": "^0.3.0",
+    "@raiton/ai": "^0.3.0",
+    "@raiton/analytics": "^0.1.0",
+    "@raiton/auth": "^0.1.0",
+    "@raiton/compliance": "^0.0.1",
+    "@raiton/studio": "^0.1.0",
     "raiton": "^6.22.0-beta.48"
+  },
+  "peerDependenciesMeta": {
+    "@raiton/agents": {
+      "optional": true
+    },
+    "@raiton/ai": {
+      "optional": true
+    },
+    "@raiton/analytics": {
+      "optional": true
+    },
+    "@raiton/auth": {
+      "optional": true
+    },
+    "@raiton/compliance": {
+      "optional": true
+    },
+    "@raiton/studio": {
+      "optional": true
+    }
   }
 }

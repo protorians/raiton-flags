@@ -1,0 +1,30 @@
+@raiton/flags 0.1.0-beta.1 — Feature flags and experimentation for Raiton.
+
+Capabilities: foundation (always), targeting, rollout (-> targeting), kill-switch (-> targeting), ab-testing (-> targeting), experiments (-> ab-testing).
+Aliases/codes: foundation=001/core, targeting=002/target/rules/segments, rollout=003/progressive-rollout/percentage, kill-switch=004/killswitch/kill, ab-testing=005/ab/abtest, experiments=006/experiment.
+
+Public API:
+- createFlagsKernel(config, {adapter, now, emit, pendingMigrations}), FlagsKernel, FlagsRuntime.use/current/require/reset, setFlagsAdapter/getFlagsAdapter.
+- MemoryFlagsAdapter({now, capabilities, version}) with collections: flags, variants, rules, segments, rollouts, killSwitches, experiments, assignments, exposures, audits; transaction(fn) snapshots and rolls back.
+- validateFlagsAdapter(adapter) fail-closed (FLAGS_ADAPTER_INCOMPLETE lists missing operations).
+- resolveFlagsConfig / resolveCapabilities / validateFlagsSecrets / validateAllocation / validateFlagValue / validateRuleCondition / writeProjectConfig / loadProjectConfig.
+- Kernel services: flags (CRUD, variants, versioning), targeting (rules, segments, memberships), rollouts (set, advance, advanceDue, stableBucket), killSwitches (activate, deactivate, list), experiments (create, start, stop, recordMetrics, results, decide, recordExposure, listAssignments, listExposures), evaluation (evaluate, evaluateMany, cache invalidation), audit (list), hooks (registerHooks).
+
+Evaluation: kill-switch -> rule/segment -> experiment -> rollout -> default; fallback-error + anomaly for missing/archived/foreign flag, invalid rule or adapter failure. Context: {userId, organizationId, tenantId, subjectId, attributes}. Result: {flagKey, variantKey, value, enabled, reason, flagVersion, anonymous, cached, anomaly, tenantId, subjectKey, experimentKey?, exposureId?}.
+
+Operators: eq, neq, in, not_in, contains, starts_with, ends_with, gt, gte, lt, lte, exists, not_exists, regex.
+
+Config file: raiton-flags.config.json (configVersion: 1) or raiton.config.* flags. Secrets env: FLAGS_SIGNING_KEY, FLAGS_ENCRYPTION_KEY (fail-closed when FlagsPlugin enabled).
+Quotas: maxFlags, maxFlagsPerTenant, maxSegments, maxExperiments, maxExposures. Cache: enabled, ttlSeconds, maxEntries.
+
+Surfaces:
+- CQRS contracts in @raiton/flags/contracts, handlers in source/cqrs/handlers.ts.
+- REST @Controllable("/flags"): GET /flags/health public; guarded routes scopes flags:read, flags:evaluate, flags:write, flags:experiment.
+- MCP tools: flags.evaluate (flags:evaluate), flags.toggle (flags:write), flags.experiment (flags:experiment). FLAGS_MCP_TOOLS, FLAGS_AGENT_TOOLS.
+- GraphQL FlagsGraphQLResolver; Studio FLAGS_STUDIO_RESOURCES; jobs FLAGS_JOBS + planFlagsJobs(config).
+- CLI: raiton flags init|flag|evaluate|rollout|kill|segment|experiment|doctor|capabilities|generate; --json, --dry-run, --force, --yes; exit 0/1/2.
+- Artifact Bridge: package.json raiton.artifacts = ./source/artifacts.ts.
+
+Errors: FLAGS_CONFIG_INVALID, FLAGS_CONTRACT_INCOMPATIBLE, FLAGS_CAPABILITY_UNKNOWN, FLAGS_CAPABILITY_DEPENDENCY, FLAGS_CAPABILITY_DISABLED, FLAGS_SECRET_MISSING, FLAGS_ADAPTER_MISSING, FLAGS_ADAPTER_INCOMPLETE, FLAGS_ADAPTER_UNAVAILABLE, FLAGS_FLAG_NOT_FOUND, FLAGS_FLAG_INVALID, FLAGS_FLAG_CONFLICT, FLAGS_RULE_INVALID, FLAGS_RULE_NOT_FOUND, FLAGS_SEGMENT_NOT_FOUND, FLAGS_SEGMENT_INVALID, FLAGS_SEGMENT_CONFLICT, FLAGS_ROLLOUT_NOT_FOUND, FLAGS_ROLLOUT_INVALID, FLAGS_KILL_SWITCH_NOT_FOUND, FLAGS_KILL_SWITCH_INVALID, FLAGS_EXPERIMENT_NOT_FOUND, FLAGS_EXPERIMENT_INVALID, FLAGS_EXPERIMENT_CONFLICT, FLAGS_EXPERIMENT_STATE, FLAGS_GUARDRAIL_VIOLATED, FLAGS_TENANT_REQUIRED, FLAGS_TENANT_FORBIDDEN, FLAGS_PERMISSION_DENIED, FLAGS_QUOTA_EXCEEDED, FLAGS_CONFIRMATION_REQUIRED, FLAGS_VALIDATION_FAILED, FLAGS_NOT_IMPLEMENTED. Docs: docs/errors.md.
+
+Test: bun run typecheck && bun test tests.

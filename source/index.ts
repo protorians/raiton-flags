@@ -1,7 +1,36 @@
 /**
  * Public barrel for `@raiton/flags`.
- *
- * The package is at its initialization stage. Capabilities are added
- * incrementally from the foundation specification and re-exported here.
  */
 export const PACKAGE_NAME = "@raiton/flags"
+export const PACKAGE_VERSION = "0.1.0-beta.1"
+
+export * from "./types.ts"
+export * from "./errors.ts"
+export * from "./config.ts"
+export * from "./kernel.ts"
+export * from "./plugin.ts"
+export * from "./decorators.ts"
+export * from "./events.ts"
+export * from "./adapters/memory.ts"
+export * from "./services/audit.ts"
+export * from "./services/hooks.ts"
+export * from "./services/cache.ts"
+export * from "./services/tenancy.ts"
+export * from "./services/flags.ts"
+export * from "./services/targeting.ts"
+export * from "./services/rollout.ts"
+export * from "./services/killswitch.ts"
+export * from "./services/experiments.ts"
+export * from "./services/evaluation.ts"
+export * from "./cqrs/contracts.ts"
+export * from "./cqrs/handlers.ts"
+export * from "./http/contracts.ts"
+export * from "./controllers/flags.controller.ts"
+export * from "./jobs.ts"
+export * from "./mcp/server.ts"
+export * from "./agents/tools.ts"
+export * from "./studio/resources.ts"
+export * from "./graphql/resolvers.ts"
+export * from "./persistence/model.ts"
+export * from "./persistence/generator.ts"
+export * from "./cli/service.ts"
