@@ -146,7 +146,7 @@ export class MemoryFlagsAdapter implements FlagsAdapter {
 
   constructor(options: MemoryFlagsAdapterOptions = {}) {
     const now = options.now ?? (() => Date.now())
-    this.version = options.version ?? "0.1.0-beta.1"
+    this.version = options.version ?? "0.1.0-beta.2"
     this.capabilities = [...(options.capabilities ?? CAPABILITIES)]
     this.collections = {
       flags: new MemoryRepository<Flag>(now),

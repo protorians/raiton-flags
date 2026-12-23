@@ -65,7 +65,7 @@ export abstract class FlagsDomainCommand extends RaitonCommand {
 export default class FlagsCommand extends FlagsDomainCommand {
   readonly name = "flags"
   readonly description = "Feature flags (@raiton/flags)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const flags = this.flagsParent

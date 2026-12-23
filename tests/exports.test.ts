@@ -15,9 +15,9 @@ afterEach(() => clean())
 describe("@raiton/flags public surface", () => {
   it("exposes package metadata and the stable barrel", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/flags")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(manifest.name).toBe("@raiton/flags")
-    expect(manifest.version).toBe("0.1.0-beta.1")
+    expect(manifest.version).toBe("0.1.0-beta.2")
     expect(manifest.main).toBe("./source/index.ts")
     expect(manifest.types).toBe("./source/index.ts")
     expect(manifest.bin).toEqual({"raiton-flags": "source/bin/index.ts"})

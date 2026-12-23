@@ -95,7 +95,7 @@ function writeManifest(
   const file = path.join(workdir, CLI_MANIFEST_FILE)
   fs.writeFileSync(file, `${JSON.stringify({
     schemaVersion: 1,
-    generatorVersion: "0.1.0-beta.1",
+    generatorVersion: "0.1.0-beta.2",
     ...input,
     generatedAt: new Date().toISOString(),
   }, null, 2)}\n`, "utf-8")

@@ -2,7 +2,7 @@
  * Public barrel for `@raiton/flags`.
  */
 export const PACKAGE_NAME = "@raiton/flags"
-export const PACKAGE_VERSION = "0.1.0-beta.1"
+export const PACKAGE_VERSION = "0.1.0-beta.2"
 
 export * from "./types.ts"
 export * from "./errors.ts"

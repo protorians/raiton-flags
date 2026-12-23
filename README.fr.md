@@ -5,8 +5,8 @@
 > Feature flags typés, ciblage, rollout progressif, kill switch, A/B testing et expérimentations pour Raiton.
 
 **Famille** : Application Services & DX  
-**Framework cible** : Raiton `>=6.22.0-beta.48 <7.0.0`  
-**Version courante** : `0.1.0-beta.1`
+**Framework cible** : Raiton `>=6.23.2-beta.51 <7.0.0`  
+**Version courante** : `0.1.0-beta.2`
 
 ## Rôle
 

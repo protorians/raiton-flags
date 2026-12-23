@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {FlagsRuntime} from "../kernel.ts"
 import {flagsHealth} from "../plugin.ts"
 import {requestContext} from "../controllers/flags.controller.ts"
@@ -23,6 +24,7 @@ function principalId(principal: AuthPrincipal | null): string {
  * Optional GraphQL surface. Every field delegates to the same service and
  * guards as REST, without duplicating tenant resolution or tenant filters.
  */
+@Hookable()
 @Resolver("FlagsQuery")
 @Authenticate("jwt")
 export class FlagsGraphQLResolver {

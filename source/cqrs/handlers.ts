@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {FlagsRuntime} from "../kernel.ts"
 import type {
   DecideInput,
@@ -30,6 +31,7 @@ function contextOf(payload: Record<string, any>): FlagsOperationContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateFlagCommand)
 export class CreateFlagHandler {
   async handle(message: any) {
@@ -52,6 +54,7 @@ export class CreateFlagHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateFlagCommand)
 export class UpdateFlagHandler {
   async handle(message: any) {
@@ -71,6 +74,7 @@ export class UpdateFlagHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteFlagCommand)
 export class DeleteFlagHandler {
   async handle(message: any) {
@@ -78,6 +82,7 @@ export class DeleteFlagHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListFlagsQuery)
 export class ListFlagsHandler {
   async handle(message: any) {
@@ -90,6 +95,7 @@ export class ListFlagsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetFlagQuery)
 export class GetFlagHandler {
   async handle(message: any) {
@@ -97,6 +103,7 @@ export class GetFlagHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateRuleCommand)
 export class CreateRuleHandler {
   async handle(message: any) {
@@ -118,6 +125,7 @@ export class CreateRuleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateRuleCommand)
 export class UpdateRuleHandler {
   async handle(message: any) {
@@ -127,6 +135,7 @@ export class UpdateRuleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteRuleCommand)
 export class DeleteRuleHandler {
   async handle(message: any) {
@@ -134,6 +143,7 @@ export class DeleteRuleHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListRulesQuery)
 export class ListRulesHandler {
   async handle(message: any) {
@@ -144,6 +154,7 @@ export class ListRulesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateSegmentCommand)
 export class CreateSegmentHandler {
   async handle(message: any) {
@@ -160,6 +171,7 @@ export class CreateSegmentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdateSegmentCommand)
 export class UpdateSegmentHandler {
   async handle(message: any) {
@@ -169,6 +181,7 @@ export class UpdateSegmentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteSegmentCommand)
 export class DeleteSegmentHandler {
   async handle(message: any) {
@@ -176,6 +189,7 @@ export class DeleteSegmentHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSegmentsQuery)
 export class ListSegmentsHandler {
   async handle(message: any) {
@@ -183,6 +197,7 @@ export class ListSegmentsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SetRolloutCommand)
 export class SetRolloutHandler {
   async handle(message: any) {
@@ -202,6 +217,7 @@ export class SetRolloutHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AdvanceRolloutCommand)
 export class AdvanceRolloutHandler {
   async handle(message: any) {
@@ -209,6 +225,7 @@ export class AdvanceRolloutHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListRolloutsQuery)
 export class ListRolloutsHandler {
   async handle(message: any) {
@@ -220,6 +237,7 @@ export class ListRolloutsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ActivateKillSwitchCommand)
 export class ActivateKillSwitchHandler {
   async handle(message: any) {
@@ -235,6 +253,7 @@ export class ActivateKillSwitchHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeactivateKillSwitchCommand)
 export class DeactivateKillSwitchHandler {
   async handle(message: any) {
@@ -252,6 +271,7 @@ export class DeactivateKillSwitchHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListKillSwitchesQuery)
 export class ListKillSwitchesHandler {
   async handle(message: any) {
@@ -264,6 +284,7 @@ export class ListKillSwitchesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateExperimentCommand)
 export class CreateExperimentHandler {
   async handle(message: any) {
@@ -282,6 +303,7 @@ export class CreateExperimentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.StartExperimentCommand)
 export class StartExperimentHandler {
   async handle(message: any) {
@@ -289,6 +311,7 @@ export class StartExperimentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.StopExperimentCommand)
 export class StopExperimentHandler {
   async handle(message: any) {
@@ -296,6 +319,7 @@ export class StopExperimentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RecordExperimentMetricsCommand)
 export class RecordExperimentMetricsHandler {
   async handle(message: any) {
@@ -307,6 +331,7 @@ export class RecordExperimentMetricsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ExperimentResultsQuery)
 export class ExperimentResultsHandler {
   async handle(message: any) {
@@ -314,6 +339,7 @@ export class ExperimentResultsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DecideExperimentCommand)
 export class DecideExperimentHandler {
   async handle(message: any) {
@@ -328,6 +354,7 @@ export class DecideExperimentHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListExperimentsQuery)
 export class ListExperimentsHandler {
   async handle(message: any) {
@@ -339,6 +366,7 @@ export class ListExperimentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetExperimentQuery)
 export class GetExperimentHandler {
   async handle(message: any) {
@@ -346,6 +374,7 @@ export class GetExperimentHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListAssignmentsQuery)
 export class ListAssignmentsHandler {
   async handle(message: any) {
@@ -359,6 +388,7 @@ export class ListAssignmentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListExposuresQuery)
 export class ListExposuresHandler {
   async handle(message: any) {
@@ -373,6 +403,7 @@ export class ListExposuresHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListAuditQuery)
 export class ListAuditHandler {
   async handle(message: any) {
@@ -385,6 +416,7 @@ export class ListAuditHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.EvaluateFlagQuery)
 export class EvaluateFlagHandler {
   async handle(message: any) {
@@ -405,6 +437,7 @@ export class EvaluateFlagHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.EvaluateManyQuery)
 export class EvaluateManyHandler {
   async handle(message: any) {
@@ -424,6 +457,7 @@ export class EvaluateManyHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.FlagsHealthQuery)
 export class FlagsHealthHandler {
   async handle(_message: any) {

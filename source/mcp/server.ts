@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {FlagsRuntime} from "../kernel.ts"
 import type {EvaluationContext, ExperimentVariant, FlagsOperationContext, Guardrail, KillSwitchScope, MetricEvent} from "../types.ts"
 
@@ -16,9 +16,10 @@ function ctxOf(actorId?: string | null, tenantId?: string | null, correlationId?
  * limiting; every action delegates to the same kernel services as REST,
  * GraphQL, CQRS and the CLI.
  */
+@Hookable()
 @McpServer({
   name: "flags",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   path: "/__raiton/mcp/flags",
   description: "Feature flags : évaluation, ciblage, rollout, kill switch, A/B testing et expérimentation.",
   exposeDestructive: false,
